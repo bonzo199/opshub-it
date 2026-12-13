@@ -1,0 +1,120 @@
+.opshub-video-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.opshub-video-section-heading .section-subtitle-public { margin-bottom: 0; }
+.opshub-video-eyebrow,
+.opshub-video-kind {
+  color: #1d4ed8;
+  font-size: .79rem;
+  font-weight: 750;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.opshub-video-eyebrow { margin: 0 0 .45rem; }
+.opshub-video-all-link { flex: 0 0 auto; }
+
+.opshub-video-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, .75fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid #dbe3ee;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, .05);
+}
+
+.opshub-video-player {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: .85rem;
+  background: #11233f;
+  color: #fff;
+}
+.opshub-video-player::before {
+  content: "OpsHub";
+  position: absolute;
+  top: 1rem;
+  left: 1.25rem;
+  color: #dce9ff;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+.opshub-video-player.is-playing::before { display: none; }
+.opshub-video-play {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .75rem;
+  min-width: 13rem;
+  padding: 1rem;
+  border: 0;
+  border-radius: .7rem;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.opshub-video-play-icon {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 3.2rem;
+  border-radius: .9rem;
+  background: #dc2626;
+  font-size: 1.35rem;
+  padding-left: .18rem;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.opshub-video-play:hover .opshub-video-play-icon,
+.opshub-video-play:focus-visible .opshub-video-play-icon {
+  background: #b91c1c;
+  transform: scale(1.05);
+}
+.opshub-video-play:focus-visible,
+.opshub-video-feature a:focus-visible,
+.opshub-video-all-link:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 4px;
+}
+.opshub-video-player iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.opshub-video-feature-copy h3 {
+  margin: .55rem 0 .8rem;
+  color: #10233e;
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  line-height: 1.2;
+}
+.opshub-video-feature-copy p { color: #475569; }
+.opshub-video-feature-copy .opshub-video-privacy {
+  margin-bottom: .6rem;
+  font-size: .88rem;
+}
+.opshub-video-feature-copy a { font-weight: 700; }
+.opshub-video-page-intro { max-width: 48rem; }
+.opshub-video-page-intro .section-subtitle-public { margin-bottom: 0; }
+.opshub-video-back { display: inline-block; margin-top: 1.4rem; }
+
+@media (max-width: 767px) {
+  .opshub-video-section-heading { align-items: start; flex-direction: column; }
+  .opshub-video-feature { grid-template-columns: minmax(0, 1fr); }
+  .opshub-video-feature-copy { padding: .25rem .25rem .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opshub-video-play-icon { transition: none; }
+}
