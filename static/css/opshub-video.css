@@ -141,6 +141,7 @@ body .home-hero-scene.opshub-video-page-hero { min-height: 480px; }
   gap: 1rem;
   max-width: 980px;
   margin: 0 auto;
+  scroll-margin-top: 5rem;
 }
 .opshub-video-feature--page .opshub-video-feature-copy { padding: .25rem .4rem .4rem; }
 .opshub-video-feature--page .opshub-video-feature-copy h2 {
