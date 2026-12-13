@@ -106,35 +106,24 @@
   font-size: .88rem;
 }
 .opshub-video-feature-copy a { font-weight: 700; }
-.opshub-video-page-intro { max-width: 48rem; }
-.opshub-video-page-intro .section-subtitle-public { margin-bottom: 0; }
-.opshub-video-back { display: inline-block; margin-top: 1.4rem; }
-
-/* Video page: the public homepage photo and typography carry the same brand. */
-body .home-hero-scene.opshub-video-page-hero { min-height: 480px; }
-.opshub-video-page-hero .home-hero-copy { max-width: 680px; }
-.opshub-video-hero-eyebrow {
-  margin: 0 0 .75rem;
-  color: #dbeafe;
-  font-size: .82rem;
-  font-weight: 750;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+body .home-hero-scene.opshub-video-page-hero {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  background: #061952;
 }
-.opshub-video-page-hero h1 {
-  margin: 0 0 1rem;
-  color: #fff;
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  font-weight: 800;
-  letter-spacing: -.045em;
-  line-height: 1.06;
+body .home-hero-scene.opshub-video-page-hero::before,
+body .home-hero-scene.opshub-video-page-hero::after { display: none; }
+.opshub-video-page-hero .home-hero-photo {
+  position: static;
+  height: auto;
+  -webkit-mask-image: none;
+  mask-image: none;
 }
-.opshub-video-hero-lead {
-  max-width: 38rem;
-  margin: 0 0 1.75rem;
-  color: #eff6ff;
-  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-  line-height: 1.5;
+.opshub-video-page-hero .home-hero-photo img {
+  width: 100%;
+  height: auto;
+  object-position: center;
 }
 .opshub-video-feature--page {
   grid-template-columns: minmax(0, 1fr);
@@ -158,12 +147,12 @@ body .home-hero-scene.opshub-video-page-hero { min-height: 480px; }
   .opshub-video-feature { grid-template-columns: minmax(0, 1fr); }
   .opshub-video-feature-copy { padding: .25rem .25rem .5rem; }
 }
-@media (max-width: 991px) {
-  body .home-hero-scene.opshub-video-page-hero { min-height: 0; padding-bottom: clamp(270px, 52vw, 390px); }
-}
 @media (max-width: 575px) {
-  body .home-hero-scene.opshub-video-page-hero { padding-bottom: 240px; }
-  .opshub-video-page-hero h1 { font-size: clamp(2.25rem, 10vw, 3rem); }
+  .opshub-video-page-hero .home-hero-photo img {
+    height: 110vw;
+    max-height: 540px;
+    object-fit: cover;
+  }
   .opshub-video-feature--page { padding: .75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
