@@ -51,6 +51,18 @@
   letter-spacing: -.03em;
 }
 .opshub-video-player.is-playing::before { display: none; }
+.opshub-video-player--poster::before { display: none; }
+.opshub-video-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.opshub-video-player--poster .opshub-video-play {
+  z-index: 1;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .85);
+}
 .opshub-video-play {
   position: relative;
   display: inline-flex;
