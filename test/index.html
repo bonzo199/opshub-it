@@ -141,6 +141,47 @@
 </script>
   
   
+<script>
+(function () {
+  var host = location.hostname.toLowerCase();
+  if (host !== 'opshub.it' && host !== 'www.opshub.it') return;
+
+  function syncAnalytics() {
+    var state = window.OpsHubSiteConsent && window.OpsHubSiteConsent.readConsentFromCookies();
+    if (!state || state.analytics !== true) {
+      if (window.__opshubClarityLoaded) window.clarity('consentv2', {
+        analytics_Storage: 'denied', ad_Storage: 'denied'
+      });
+      return;
+    }
+    if (!window.__opshubClarityLoaded) {
+      window.__opshubClarityLoaded = true;
+      window.clarity = window.clarity || function () {
+        (window.clarity.q = window.clarity.q || []).push(arguments);
+      };
+      var clarityScript = document.createElement('script');
+      clarityScript.async = true;
+      clarityScript.src = 'https://www.clarity.ms/tag/w1ufji0wfh';
+      document.head.appendChild(clarityScript);
+    }
+    window.clarity('consentv2', {
+      analytics_Storage: 'granted', ad_Storage: state.marketing ? 'granted' : 'denied'
+    });
+    if (!window.__opshubGtmLoaded) {
+      window.__opshubGtmLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+      var gtmScript = document.createElement('script');
+      gtmScript.async = true;
+      gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5N67ZLR5';
+      document.head.appendChild(gtmScript);
+    }
+  }
+  document.addEventListener('DOMContentLoaded', syncAnalytics);
+  window.addEventListener('opshub:consent-updated', syncAnalytics);
+  window.addEventListener('opshub:analytics-consent-synced', syncAnalytics);
+})();
+</script>
 <style id="opshub-lcp-critical">
   body {
     margin: 0;
