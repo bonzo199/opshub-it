@@ -565,8 +565,9 @@
             <input type="email" class="form-control" id="leadEmail" name="email" autocomplete="email" placeholder="nome@azienda.it" required>
           </div>
           <div class="col-md-6">
-            <label class="form-label">Telefono</label>
-            <input type="tel" class="form-control" id="leadPhone" name="phone" autocomplete="tel" placeholder="+39 ...">
+            <label class="form-label" for="leadPhone">Telefono (obbligatorio)</label>
+            <input type="tel" class="form-control" id="leadPhone" name="phone" autocomplete="tel" placeholder="+39 ..." maxlength="32" required
+                   pattern="(?:[ \(\).\-]*\+)?(?:[ \(\).\-]*[0-9]){6,15}[ \(\).\-]*" title="Inserisci da 6 a 15 cifre, con eventuale prefisso internazionale." data-clarity-mask="true">
           </div>
           <div class="col-12">
             <label class="form-label">Area prioritaria</label>
@@ -621,6 +622,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="/static/js/opshub-dialogs.js?v=20260731-modal-stack-v2"></script>
+<script src="/static/js/opshub-lead-phone.js?v=20261221-1"></script>
 <script>
   (function() {
     var links = document.querySelectorAll('a[href^="#"]');
@@ -665,13 +667,15 @@
     document.getElementById('leadForm').addEventListener('submit', async function(e) {
       e.preventDefault();
       var form = this;
+      var phone = window.OpsHubLeadPhone.read(form.elements.phone);
+      if (!phone) return;
       var submitBtn = form.querySelector('button[type="submit"]');
       var originalHtml = submitBtn.innerHTML;
       var payload = {
         name: document.getElementById('leadName').value,
         company: document.getElementById('leadCompany').value,
         email: document.getElementById('leadEmail').value,
-        phone: document.getElementById('leadPhone').value,
+        phone: phone,
         need: document.getElementById('leadNeed').value,
         note: document.getElementById('leadNote').value
       };

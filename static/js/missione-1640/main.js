@@ -26,9 +26,9 @@ import {
   renderCtaForm,
   resetHudBaseline,
   els,
-} from './ui.js';
+} from './ui.js?v=20261221-tel';
 import { runOpsHubReplay } from './opshub-replay.js';
-import { bindLeadForm } from './form.js';
+import { bindLeadForm } from './form.js?v=20261221-tel';
 import { playClick, playNotify, playUrgent } from './sound.js';
 
 /** @type {import('./state.js').GameState} */

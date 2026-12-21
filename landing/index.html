@@ -1861,8 +1861,9 @@
                 <input type="email" class="form-control" id="leadEmail" placeholder="nome@azienda.it" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label">Telefono (opzionale)</label>
-                <input type="tel" class="form-control" id="leadPhone" placeholder="+39 ...">
+                <label class="form-label" for="leadPhone">Telefono (obbligatorio)</label>
+                <input type="tel" class="form-control" id="leadPhone" name="phone" autocomplete="tel" placeholder="+39 ..." maxlength="32" required
+                       pattern="(?:[ \(\).\-]*\+)?(?:[ \(\).\-]*[0-9]){6,15}[ \(\).\-]*" title="Inserisci da 6 a 15 cifre, con eventuale prefisso internazionale." data-clarity-mask="true">
               </div>
               <div class="col-12">
                 <label class="form-label">Cosa vuoi gestire?</label>
@@ -2031,6 +2032,7 @@
 <!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="/static/js/opshub-dialogs.js?v=20260731-modal-stack-v2"></script>
+<script src="/static/js/opshub-lead-phone.js?v=20261221-1"></script>
 <script>
   // Navbar scroll effect
   window.addEventListener('scroll', () => {
@@ -2120,13 +2122,14 @@
     e.preventDefault();
 
     const form = this;
+    const phone = window.OpsHubLeadPhone.read(form.elements.phone);
+    if (!phone) return;
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalHtml = submitBtn.innerHTML;
 
     const name = document.getElementById('leadName').value;
     const company = document.getElementById('leadCompany').value;
     const email = document.getElementById('leadEmail').value;
-    const phone = document.getElementById('leadPhone').value;
     const need = document.getElementById('leadNeed').value;
     const note = document.getElementById('leadNote').value;
 
