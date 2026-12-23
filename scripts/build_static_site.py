@@ -18,7 +18,10 @@ def build(output):
         raise ValueError("Invalid shared cookie component")
     shutil.copytree(ROOT, output, ignore=shutil.ignore_patterns(
         ".git", ".github", "_includes", "scripts", "tests", "_site", ".codex_tmp", "__pycache__"))
-    consent_version = hashlib.sha256((ROOT / "static/js/opshub_site_consent.js").read_bytes()).hexdigest()[:12]
+    cookie_assets = ("static/js/opshub_site_consent.js", "static/js/opshub-cookie-dialog.js",
+                     "static/css/opshub-cookie-dialog.css")
+    versions = {asset: hashlib.sha256((ROOT / asset).read_bytes()).hexdigest()[:12]
+                for asset in cookie_assets}
     rendered = 0
     redirects = 0
     for path in output.rglob("*.html"):
@@ -29,10 +32,11 @@ def build(output):
         if text.count(MARKER) != 1:
             raise ValueError("Missing or duplicate cookie include: " + str(path.relative_to(output)))
         text = text.replace(MARKER, fragment.rstrip())
-        text, consent_count = re.subn(r'/static/js/opshub_site_consent\.js(?:\?[^"]*)?(?=")',
-                                      '/static/js/opshub_site_consent.js?v=' + consent_version, text)
-        if consent_count != 1:
-            raise ValueError("Missing or duplicate analytics consent helper: " + str(path.relative_to(output)))
+        for asset, version in versions.items():
+            text, count = re.subn(re.escape('/' + asset) + r'(?:\?[^"]*)?(?=")',
+                                  '/' + asset + '?v=' + version, text)
+            if count != 1:
+                raise ValueError(f"Expected exactly one {asset} in {path.relative_to(output)}")
         if text.count('id="siteCookieBanner"') != 1 or text.count('id="siteCookieSettingsModal"') != 1:
             raise ValueError("Duplicate cookie dialog")
         if text.count('/static/js/opshub-meta-pixel.js?v=20261121-site1') != 1 or 'opshub-test-meta-pixel.js' in text:

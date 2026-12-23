@@ -9,6 +9,19 @@
   var lockedNodes = new Map();
   var previousOverflow = null;
   var lastFocus = null;
+  var panel = banner.querySelector('.site-cookie-banner');
+  var attentionTimer;
+  function clearAttention() {
+    window.clearTimeout(attentionTimer);
+    banner.removeAttribute('data-attention');
+  }
+  function highlightChoices() {
+    // Keep a single continuous cue on repeated taps. Never choose on behalf of the visitor.
+    window.clearTimeout(attentionTimer);
+    banner.setAttribute('data-attention', '');
+    panel.scrollTop = 0;
+    attentionTimer = window.setTimeout(clearAttention, 3000);
+  }
   function open(node) { return node.classList.contains('is-open'); }
   function blocked() { return open(banner) || open(modal); }
   function currentDialog() { return open(modal) ? modal : banner; }
@@ -58,12 +71,14 @@
     syncLock(); if (open(banner)) focusChoice();
   }
   function openModal() {
+    clearAttention();
     document.getElementById('siteCookieAnalytics').checked = consentApi.getCookie(consentApi.COOKIE_ANALYTICS) === 'true';
     document.getElementById('siteCookieMarketing').checked = consentApi.getCookie(consentApi.COOKIE_MARKETING) === 'true';
     modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false');
     syncLock(); focusChoice();
   }
   function choose(analytics, marketing) {
+    clearAttention();
     consentApi.applyConsent({analytics:analytics, marketing:marketing});
     banner.classList.remove('is-open');
     closeModal(); syncLock();
@@ -85,7 +100,12 @@
   document.getElementById('siteCookieReopen').addEventListener('click', showBanner);
   modal.addEventListener('click', function (event) { if (event.target === modal) closeModal(); });
   document.addEventListener('click', function (event) {
-    if (blocked() && !currentDialog().contains(event.target)) {
+    if (!blocked()) return;
+    // The full-screen backdrop is inside the wrapper, outside the visible panel.
+    if (!open(modal) && !panel.contains(event.target)) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      highlightChoices();
+    } else if (!currentDialog().contains(event.target)) {
       event.preventDefault(); event.stopImmediatePropagation();
     }
   }, true);
